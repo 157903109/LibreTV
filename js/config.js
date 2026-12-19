@@ -134,10 +134,6 @@ const API_SITES = {
         api: 'https://cj.rycjapi.com/api.php/provide/vod',
         name: '如意资源',
     },
-
-
-
-    
    guangsuapi : {
         api: 'https://api.guangsuapi.com/api.php/provide/vod',
         name: '光速资源【绿】',
@@ -155,8 +151,113 @@ const API_SITES = {
         name: 'U酷资源备用【绿】',
     },
 
+
+
+
+
+
+
     
-    
+
+
+
+   tyyszyapi : {
+        api: 'https://tyyszyapi.com/api.php/provide/vod',
+        name: '天涯影视资源站【绿】',
+    },
+
+    xinlangapi: {
+        api: 'https://api.xinlangapi.com/xinlangapi.php/provide/vod',
+        name: '新浪资源【绿】',
+    },
+
+    wujinapi: {
+        api: 'https://api.wujinapi.com/api.php/provide/vod',
+        name: '无尽资源【绿】',
+    },
+    hhzyapi: {
+        api: 'https://hhzyapi.com/api.php/provide/vod',
+        name: '豪华资源备用【绿】',
+    },
+    suonizy: {
+        api: 'https://suonizy.net/api.php/provide/vod',
+        name: '索尼采集站【绿】',
+    },
+    hongniuzy2: {
+        api: 'http://hongniuzy2.com/api.php/provide/vod',
+        name: '紅牛資源【绿】',
+    },
+    dyttzyapi: {
+        api: 'https://caiji.dyttzyapi.com/api.php/provide/vod',
+        name: '电影天堂【绿】',
+    },
+   moduapi: {
+        api: 'https://caiji.moduapi.cc/api.php/provide/vod',
+        name: '🎬魔都动漫【绿】',
+    },
+
+    bfzy2: {
+        api: 'https://bfzy2.tv/api.php/provide/vod',
+        name: '🎬暴风资源【绿】',
+    },
+    bfzyapi: {
+        api: 'https://bfzyapi.com/api.php/provide/vod',
+        name: '🎬暴风资源【绿】',
+    },
+    iqiyizyapi: {
+        api: 'https://iqiyizyapi.com/api.php/provide/vod',
+        name: '🎬-爱奇艺-【绿】',
+    },
+    ffzyapi: {
+        api: 'https://api.ffzyapi.com/api.php/provide/vod',
+        name: '非凡资源备用【绿】',
+    },
+    ffzyapi: {
+        api: 'https://cj.ffzyapi.com/api.php/provide/vod',
+        name: '非凡资源【绿】',
+    },
+    suboziyuan: {
+        api: 'https://www.suboziyuan.net/api.php/provide/vod',
+        name: '速播资源站【绿】',
+    },
+    yyzy: {
+        api: 'https://api.yyzy-tv.vip/inc/apijson.php',
+        name: '优质资源【绿】',
+    },
+    1080zyku: {
+        api: 'https://api.1080zyku.com/inc/apijson.php',
+        name: '1080资源库【绿】',
+    },
+    haohuazy: {
+        api: 'https://haohuazy.com/api.php/provide/vod',
+        name: '豪华资源站【绿】',
+    },
+
+    lziapi: {
+        api: 'http://cj.lziapi.com/api.php/provide/vod',
+        name: '量子資源【绿】',
+    },
+    ffzy5: {
+        api: 'https://ffzy5.tv/api.php/provide/vod',
+        name: '非凡资源备用2【绿】',
+    },
+    maotaizy: {
+        api: 'https://caiji.maotaizy.cc/api.php/provide/vod',
+        name: '茅台资源【绿】',
+    },
+    fqzy: {
+        api: 'https://fqzy.me/api.php/provide/vod',
+        name: '番茄资源站【绿】',
+    },
+
+    yayazy: {
+        api: 'https://cj.yayazy.net/api.php/provide/vod',
+        name: '鸭鸭资源站【绿】',
+    },
+    lovedan: {
+        api: 'http://lovedan.net/api.php/provide/vod',
+        name: '艾旦影视【绿】',
+    },
 };
 
 // 定义合并方法
