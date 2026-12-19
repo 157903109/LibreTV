@@ -217,7 +217,7 @@ const API_SITES = {
 
 
 
-    zyku: {
+    1080zyku: {
         api: 'https://api.1080zyku.com/inc/apijson.php',
         name: '1080资源库【绿】',
      },
