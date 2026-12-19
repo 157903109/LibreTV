@@ -134,6 +134,28 @@ const API_SITES = {
         api: 'https://cj.rycjapi.com/api.php/provide/vod',
         name: '如意资源',
     },
+
+
+
+    
+   guangsuapi : {
+        api: 'https://api.guangsuapi.com/api.php/provide/vod',
+        name: '光速资源【绿】',
+    },
+   jyzyapi : {
+        api: 'http://jyzyapi.com/provide/vod/from/jinyingm3u8',
+        name: '金鹰资源【绿】',
+    },
+   niuniuzy : {
+        api: 'https://api.niuniuzy.me/api.php/provide/vod',
+        name: '牛牛资源【绿】',
+    },
+   ukuapi88 : {
+        api: 'https://api.ukuapi88.com/api.php/provide/vod',
+        name: 'U酷资源备用【绿】',
+    },
+
+    
     
 };
 
