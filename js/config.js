@@ -217,6 +217,14 @@ const API_SITES = {
 
 
 
+    zyku: {
+        api: 'https://api.1080zyku.com/inc/apijson.php',
+        name: '1080资源库【绿】',
+     },
+    haohuazy: {
+        api: 'https://haohuazy.com/api.php/provide/vod',
+        name: '豪华资源站【绿】',
+     },
 
 
 
