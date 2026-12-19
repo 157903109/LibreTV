@@ -22,7 +22,6 @@ const SITE_CONFIG = {
 
 // API站点配置
 const API_SITES = {
-    {
       "name": "光速资源【绿】",
       "url": "http://api.guangsuapi.com/api.php/provide/vod",
       "detail": "https://www.ziyuanzu.com/source/guangsuziyuan",
