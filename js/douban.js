@@ -477,17 +477,22 @@ function renderRecommend(tag, pageLimit, pageStart) {
     container.classList.add("relative");
     container.insertAdjacentHTML('beforeend', loadingOverlayHTML);
 
-    // 映射真实豆瓣type
-    let apiType;
-    if (doubanMovieTvCurrentSwitch === 'anime') {
-        apiType = 'tv';
-    } else if (doubanMovieTvCurrentSwitch === 'fiction') {
-        apiType = 'movie';
-    } else {
-        apiType = doubanMovieTvCurrentSwitch;
+    let target;
+    // 个人收藏模式：标签当做搜索关键词，调用豆瓣搜索接口，不再使用tag参数
+    if(doubanMovieTvCurrentSwitch === 'anime' || doubanMovieTvCurrentSwitch === 'fiction'){
+        if(tag === "热门"){
+            // 热门还是走标签列表
+            let apiType = doubanMovieTvCurrentSwitch === 'anime' ? 'tv' : 'movie';
+            target = `https://movie.douban.com/j/search_subjects?type=${apiType}&tag=${encodeURIComponent(tag)}&sort=recommend&page_limit=${pageLimit}&page_start=${pageStart}`;
+        }else{
+            // 非热门：作为关键词搜索
+            target = `https://movie.douban.com/j/search_subjects?q=${encodeURIComponent(tag)}&page_limit=${pageLimit}&page_start=${pageStart}`;
+        }
+    }else{
+        // 普通电影电视剧模式保持不变
+        let apiType = doubanMovieTvCurrentSwitch;
+        target = `https://movie.douban.com/j/search_subjects?type=${apiType}&tag=${encodeURIComponent(tag)}&sort=recommend&page_limit=${pageLimit}&page_start=${pageStart}`;
     }
-
-    const target = `https://movie.douban.com/j/search_subjects?type=${apiType}&tag=${encodeURIComponent(tag)}&sort=recommend&page_limit=${pageLimit}&page_start=${pageStart}`;
 
     fetchDoubanData(target)
         .then(data => {
