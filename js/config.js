@@ -72,7 +72,7 @@ const API_SITES = {
     },
     dyttzyapi: {
      api: 'http://caiji.dyttzyapi.com/api.php/provide/vod',
-     name: '🎬电影天堂',
+     name: '电影天堂',
     },
     wujinapi: {
      api: 'https://api.wujinapi.com/api.php/provide/vod',
@@ -96,7 +96,7 @@ const API_SITES = {
     },
    moduapi: {
      api: 'https://caiji.moduapi.cc/api.php/provide/vod',
-     name: '🎬魔都动漫',
+     name: '魔都动漫',
     },
     subocaiji: {
      api: 'https://subocaiji.com/api.php/provide/vod',
@@ -104,15 +104,15 @@ const API_SITES = {
     },
     jyzyapi: {
      api: 'https://jyzyapi.com/provide/vod/from/jinyingyun',
-     name: '🎬金鹰点播',
+     name: '金鹰点播',
     },
     bfzy2: {
      api: 'https://bfzy2.tv/api.php/provide/vod',
-     name: '🎬暴风资源',
+     name: '暴风资源',
     },
     bfzyapi: {
      api: 'https://bfzyapi.com/api.php/provide/vod',
-     name: '🎬暴风资源',
+     name: '暴风资源',
     },
     360zy: {
      api: 'https://360zy.com/api.php/provide/vod',
@@ -120,7 +120,7 @@ const API_SITES = {
     },
     iqiyizyapi: {
      api: 'https://iqiyizyapi.com/api.php/provide/vod',
-     name: '🎬-爱奇艺-',
+     name: '-爱奇艺-',
     },
     ffzyapi: {
      api: 'https://api.ffzyapi.com/api.php/provide/vod',
