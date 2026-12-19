@@ -478,17 +478,19 @@ function renderRecommend(tag, pageLimit, pageStart) {
     container.insertAdjacentHTML('beforeend', loadingOverlayHTML);
 
     let target;
-    // 个人收藏模式：标签当做搜索关键词，调用豆瓣搜索接口，不再使用tag参数
-    if(doubanMovieTvCurrentSwitch === 'anime' || doubanMovieTvCurrentSwitch === 'fiction'){
-        if(tag === "热门"){
+    let useSuggest = false;
+    // 个人收藏模式：标签当做搜索关键词，调用豆瓣建议搜索接口（subject_suggest），不再使用 tag 参数
+    if (doubanMovieTvCurrentSwitch === 'anime' || doubanMovieTvCurrentSwitch === 'fiction') {
+        if (tag === "热门") {
             // 热门还是走标签列表
             let apiType = doubanMovieTvCurrentSwitch === 'anime' ? 'tv' : 'movie';
             target = `https://movie.douban.com/j/search_subjects?type=${apiType}&tag=${encodeURIComponent(tag)}&sort=recommend&page_limit=${pageLimit}&page_start=${pageStart}`;
-        }else{
-            // 非热门：作为关键词搜索
-            target = `https://movie.douban.com/j/search_subjects?q=${encodeURIComponent(tag)}&page_limit=${pageLimit}&page_start=${pageStart}`;
+        } else {
+            // 非热门：作为关键词走 suggest 搜索接口
+            useSuggest = true;
+            target = `https://movie.douban.com/j/subject_suggest?q=${encodeURIComponent(tag)}`;
         }
-    }else{
+    } else {
         // 普通电影电视剧模式保持不变
         let apiType = doubanMovieTvCurrentSwitch;
         target = `https://movie.douban.com/j/search_subjects?type=${apiType}&tag=${encodeURIComponent(tag)}&sort=recommend&page_limit=${pageLimit}&page_start=${pageStart}`;
@@ -496,7 +498,21 @@ function renderRecommend(tag, pageLimit, pageStart) {
 
     fetchDoubanData(target)
         .then(data => {
-            renderDoubanCards(data, container);
+            if (useSuggest) {
+                // subject_suggest 返回数组，规整成卡片通用结构
+                const list = Array.isArray(data) ? data : [];
+                const subjects = list.map(it => ({
+                    title: it.title || '',
+                    rate: '',
+                    cover: it.img || '',
+                    url: it.url || '',
+                    episodes_info: it.episode || it.year || '',
+                    sub_title: it.sub_title || ''
+                }));
+                renderDoubanCards({ subjects }, container);
+            } else {
+                renderDoubanCards(data, container);
+            }
         })
         .catch(error => {
             console.error("获取豆瓣数据失败：", error);
@@ -591,12 +607,20 @@ function renderDoubanCards(data, container) {
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
-            const safeRate = (item.rate || "暂无")
+            const hasRate = item.rate && String(item.rate).trim() !== '';
+            const safeRate = (item.rate || '暂无')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
+            const safeMeta = (item.episodes_info || '')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
             const originalCoverUrl = item.cover || '';
             const safeCoverAttr = escapeDoubanHtmlAttribute(originalCoverUrl);
             const safeCoverUrl = escapeDoubanInlineJsValue(originalCoverUrl);
+            const metaBadge = hasRate
+                ? `<span class="text-yellow-400">★</span> ${safeRate}`
+                : (safeMeta ? safeMeta : '');
             card.innerHTML = `
                 <div class="relative w-full aspect-[2/3] overflow-hidden cursor-pointer" onclick="fillAndSearchWithDouban('${safeTitle}')">
                     <img src="${safeCoverAttr}" alt="${safeTitle}"
@@ -604,9 +628,7 @@ function renderDoubanCards(data, container) {
                         onerror="window.loadProxiedImage ? window.loadProxiedImage(this, '${safeCoverUrl}') : (this.onerror=null);"
                         loading="lazy" referrerpolicy="no-referrer">
                     <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
-                    <div class="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded-sm">
-                        <span class="text-yellow-400">★</span> ${safeRate}
-                    </div>
+                    ${metaBadge ? `<div class="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded-sm">${metaBadge}</div>` : ''}
                     <div class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded-sm hover:bg-[#333] transition-colors">
                         <a href="${item.url}" target="_blank" rel="noopener noreferrer" title="在豆瓣查看" onclick="event.stopPropagation();">
                             🔗
