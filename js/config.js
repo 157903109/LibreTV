@@ -150,18 +150,6 @@ const API_SITES = {
         api: 'https://api.ukuapi88.com/api.php/provide/vod',
         name: 'U酷资源备用【绿】',
     },
-
-
-
-
-
-
-
-    
-
-
-
-   
    tyyszyapi : {
         api: 'https://tyyszyapi.com/api.php/provide/vod',
         name: '天涯影视资源站【绿】',
@@ -192,6 +180,44 @@ const API_SITES = {
         api: 'https://caiji.dyttzyapi.com/api.php/provide/vod',
         name: '电影天堂【绿】',
     },
+
+
+
+
+
+
+
+
+
+
+   moduapi: {
+        api: 'https://caiji.moduapi.cc/api.php/provide/vod',
+        name: '🎬魔都动漫【绿】',
+    },
+
+    bfzy2: {
+        api: 'https://bfzy2.tv/api.php/provide/vod',
+        name: '🎬暴风资源【绿】',
+    },
+    bfzyapi: {
+        api: 'https://bfzyapi.com/api.php/provide/vod',
+        name: '🎬暴风资源【绿】',
+    },
+    iqiyizyapi: {
+        api: 'https://iqiyizyapi.com/api.php/provide/vod',
+        name: '🎬-爱奇艺-【绿】',
+    },
+    ffzyapi: {
+        api: 'https://api.ffzyapi.com/api.php/provide/vod',
+        name: '非凡资源备用【绿】',
+    },
+    ffzyapi: {
+        api: 'https://cj.ffzyapi.com/api.php/provide/vod',
+        name: '非凡资源【绿】',
+    },
+
+
+    
 
 };
 
