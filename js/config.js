@@ -222,25 +222,7 @@ const API_SITES = {
         api: 'https://api.yyzy-tv.vip/inc/apijson.php',
         name: '优质资源【绿】',
     },
-    1080zyku: {
-        api: 'https://api.1080zyku.com/inc/apijson.php',
-        name: '1080资源库【绿】',
-    },
-    haohuazy: {
-        api: 'https://haohuazy.com/api.php/provide/vod',
-        name: '豪华资源站【绿】',
-    },
 
-    lziapi: {
-        api: 'http://cj.lziapi.com/api.php/provide/vod',
-        name: '量子資源【绿】',
-    },
-    ffzy5: {
-        api: 'https://ffzy5.tv/api.php/provide/vod',
-        name: '非凡资源备用2【绿】',
-    },
-
-    
     
 
 };
