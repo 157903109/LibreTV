@@ -477,21 +477,6 @@ function renderRecommend(tag, pageLimit, pageStart) {
     container.classList.add("relative");
     container.insertAdjacentHTML('beforeend', loadingOverlayHTML);
 
-// 渲染热门推荐内容
-function renderRecommend(tag, pageLimit, pageStart) {
-    const container = document.getElementById("douban-results");
-    if (!container) return;
-    const loadingOverlayHTML = `
-        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-10">
-            <div class="flex items-center justify-center">
-                <div class="w-6 h-6 border-2 border-pink-500 border-t-transparent rounded-full animate-spin inline-block"></div>
-                <span class="text-pink-500 ml-4">加载中...</span>
-            </div>
-        </div>
-    `;
-    container.classList.add("relative");
-    container.insertAdjacentHTML('beforeend', loadingOverlayHTML);
-
     // 映射真实豆瓣type
     let apiType;
     if (doubanMovieTvCurrentSwitch === 'anime') {
@@ -502,27 +487,7 @@ function renderRecommend(tag, pageLimit, pageStart) {
         apiType = doubanMovieTvCurrentSwitch;
     }
 
-    let target;
-    // 豆瓣tv官方合法标签列表，type=tv下只有这些tag有效
-    const officialTvTags = ['热门', '美剧', '英剧', '韩剧', '日剧', '国产剧', '港剧', '日本动画', '综艺', '纪录片'];
-    // movie官方标签
-    const officialMovieTags = ['热门', '最新', '经典', '豆瓣高分', '冷门佳片', '华语', '欧美', '韩国', '日本', '动作', '喜剧', '日综', '爱情', '科幻', '悬疑', '恐怖', '治愈'];
-
-    let isOfficialTag = false;
-    if(apiType === 'tv'){
-        isOfficialTag = officialTvTags.includes(tag);
-    }else{
-        isOfficialTag = officialMovieTags.includes(tag);
-    }
-
-    if(isOfficialTag){
-        // 官方内置标签：走标签筛选接口
-        target = `https://movie.douban.com/j/search_subjects?type=${apiType}&tag=${encodeURIComponent(tag)}&sort=recommend&page_limit=${pageLimit}&page_start=${pageStart}`;
-    }else{
-        // 自定义标签（七龙珠这类）：走关键词搜索接口 q=xxx
-        // new_search_subjects 参数：q关键词，type，start，count
-        target = `https://movie.douban.com/j/new_search_subjects?q=${encodeURIComponent(tag)}&type=${apiType}&count=${pageLimit}&start=${pageStart}`;
-    }
+    const target = `https://movie.douban.com/j/search_subjects?type=${apiType}&tag=${encodeURIComponent(tag)}&sort=recommend&page_limit=${pageLimit}&page_start=${pageStart}`;
 
     fetchDoubanData(target)
         .then(data => {
@@ -538,7 +503,6 @@ function renderRecommend(tag, pageLimit, pageStart) {
             `;
         });
 }
-
 
 async function fetchDoubanData(url) {
     // 添加超时控制
