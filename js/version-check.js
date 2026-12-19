@@ -36,9 +36,11 @@ async function checkForUpdates() {
         
         // 获取最新版本
         let latestVersion;
+        // 原版从 GitHub raw 拉取最新版本号，国内访问不通会显示“版本: 检测失败”。
+        // 这里改为直接用本站的 VERSION.txt，避免无意义的报错。
         const VERSION_URL = {
-            PROXY: 'https://ghfast.top/raw.githubusercontent.com/LibreSpark/LibreTV/main/VERSION.txt',
-            DIRECT: 'https://raw.githubusercontent.com/LibreSpark/LibreTV/main/VERSION.txt'
+            PROXY: '/VERSION.txt',
+            DIRECT: '/VERSION.txt'
         };
         const FETCH_TIMEOUT = 1500;
         
