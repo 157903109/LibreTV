@@ -205,15 +205,6 @@ const API_SITES = {
         api: 'https://cj.ffzyapi.com/api.php/provide/vod',
         name: '非凡资源【绿】',
     },
-
-
-
-
-
-
-
-
-
     suboziyuan: {
         api: 'https://www.suboziyuan.net/api.php/provide/vod',
         name: '速播资源站【绿】',
@@ -223,6 +214,26 @@ const API_SITES = {
         name: '优质资源【绿】',
     },
 
+
+
+
+
+
+
+
+
+
+
+
+    1080zyku: {
+        api: 'https://api.1080zyku.com/inc/apijson.php',
+        name: '1080资源库【绿】',
+    },
+    haohuazy: {
+        api: 'https://haohuazy.com/api.php/provide/vod',
+        name: '豪华资源站【绿】',
+    },
+    
     
 
 };
