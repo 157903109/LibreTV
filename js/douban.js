@@ -1,12 +1,18 @@
 // 豆瓣热门电影电视剧推荐功能
-
 // 豆瓣标签列表 - 修改为默认标签
 let defaultMovieTags = ['热门', '最新', '经典', '豆瓣高分', '冷门佳片', '华语', '欧美', '韩国', '日本', '动作', '喜剧', '日综', '爱情', '科幻', '悬疑', '恐怖', '治愈'];
 let defaultTvTags = ['热门', '美剧', '英剧', '韩剧', '日剧', '国产剧', '港剧', '日本动画', '综艺', '纪录片'];
+// 个人收藏动画默认标签
+let defaultAnime = ['热门', '七龙珠', '七龙珠1', '七龙珠2', '七龙珠3', '七龙珠4', '七龙珠5', '七龙珠6', '七龙珠7', '七龙珠8'];
+// 个人收藏科幻默认标签
+let defaultfiction = ['热门', '七龙珠', '七龙珠1', '七龙珠2', '七龙珠3', '七龙珠4', '七龙珠5', '七龙珠6', '七龙珠7', '七龙珠8'];
 
 // 用户标签列表 - 存储用户实际使用的标签（包含保留的系统标签和用户添加的自定义标签）
 let movieTags = [];
 let tvTags = [];
+// 用户：个人收藏动画、个人收藏科幻 用户标签变量
+let animeTags = [];
+let fictionTags = [];
 
 // 加载用户标签
 function loadUserTags() {
@@ -14,6 +20,8 @@ function loadUserTags() {
         // 尝试从本地存储加载用户保存的标签
         const savedMovieTags = localStorage.getItem('userMovieTags');
         const savedTvTags = localStorage.getItem('userTvTags');
+        const savedAnimeTags = localStorage.getItem('userAnimeTags');
+        const savedFictionTags = localStorage.getItem('userFictionTags');
         
         // 如果本地存储中有标签数据，则使用它
         if (savedMovieTags) {
@@ -29,30 +37,43 @@ function loadUserTags() {
             // 否则使用默认标签
             tvTags = [...defaultTvTags];
         }
+
+        if (savedAnimeTags) {
+            animeTags = JSON.parse(savedAnimeTags);
+        } else {
+            animeTags = [...defaultAnime];
+        }
+
+        if (savedFictionTags) {
+            fictionTags = JSON.parse(savedFictionTags);
+        } else {
+            fictionTags = [...defaultfiction];
+        }
     } catch (e) {
         console.error('加载标签失败：', e);
         // 初始化为默认值，防止错误
         movieTags = [...defaultMovieTags];
         tvTags = [...defaultTvTags];
+        animeTags = [...defaultAnime];
+        fictionTags = [...defaultfiction];
     }
 }
-
 // 保存用户标签
 function saveUserTags() {
     try {
         localStorage.setItem('userMovieTags', JSON.stringify(movieTags));
         localStorage.setItem('userTvTags', JSON.stringify(tvTags));
+        localStorage.setItem('userAnimeTags', JSON.stringify(animeTags));
+        localStorage.setItem('userFictionTags', JSON.stringify(fictionTags));
     } catch (e) {
         console.error('保存标签失败：', e);
         showToast('保存标签失败', 'error');
     }
 }
-
 let doubanMovieTvCurrentSwitch = 'movie';
 let doubanCurrentTag = '热门';
 let doubanPageStart = 0;
 const doubanPageSize = 16; // 一次显示的项目数量
-
 // 初始化豆瓣功能
 function initDouban() {
     // 设置豆瓣开关的初始状态
@@ -89,14 +110,11 @@ function initDouban() {
         
         // 初始更新显示状态
         updateDoubanVisibility();
-
         // 滚动到页面顶部
         window.scrollTo(0, 0);
     }
-
     // 加载用户标签
     loadUserTags();
-
     // 渲染电影/电视剧切换
     renderDoubanMovieTvSwitch();
     
@@ -111,7 +129,6 @@ function initDouban() {
         renderRecommend(doubanCurrentTag, doubanPageSize, doubanPageStart);
     }
 }
-
 // 根据设置更新豆瓣区域的显示状态
 function updateDoubanVisibility() {
     const doubanArea = document.getElementById('doubanArea');
@@ -132,7 +149,6 @@ function updateDoubanVisibility() {
         doubanArea.classList.add('hidden');
     }
 }
-
 // 只填充搜索框，不执行搜索，让用户自主决定搜索时机
 function fillSearchInput(title) {
     if (!title) return;
@@ -140,7 +156,7 @@ function fillSearchInput(title) {
     // 安全处理标题，防止XSS
     const safeTitle = title
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
+        .replace( />/g, '&gt;')
         .replace(/"/g, '&quot;');
     
     const input = document.getElementById('searchInput');
@@ -154,7 +170,6 @@ function fillSearchInput(title) {
         showToast('已填充搜索内容，点击搜索按钮开始搜索', 'info');
     }
 }
-
 // 填充搜索框并执行搜索
 function fillAndSearch(title) {
     if (!title) return;
@@ -162,7 +177,7 @@ function fillAndSearch(title) {
     // 安全处理标题，防止XSS
     const safeTitle = title
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
+        .replace( />/g, '&gt;')
         .replace(/"/g, '&quot;');
     
     const input = document.getElementById('searchInput');
@@ -187,7 +202,6 @@ function fillAndSearch(title) {
         }
     }
 }
-
 // 填充搜索框，确保豆瓣资源API被选中，然后执行搜索
 async function fillAndSearchWithDouban(title) {
     if (!title) return;
@@ -195,7 +209,7 @@ async function fillAndSearchWithDouban(title) {
     // 安全处理标题，防止XSS
     const safeTitle = title
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
+        .replace( />/g, '&gt;')
         .replace(/"/g, '&quot;');
     
     // 确保豆瓣资源API被选中
@@ -245,7 +259,6 @@ async function fillAndSearchWithDouban(title) {
         } catch (e) {
             console.error('更新浏览器历史失败:', e);
         }
-
         if (window.innerWidth <= 768) {
           window.scrollTo({
               top: 0,
@@ -254,15 +267,12 @@ async function fillAndSearchWithDouban(title) {
         }
     }
 }
-
 // 渲染电影/电视剧切换器
 function renderDoubanMovieTvSwitch() {
     // 获取切换按钮元素
     const movieToggle = document.getElementById('douban-movie-toggle');
     const tvToggle = document.getElementById('douban-tv-toggle');
-
     if (!movieToggle ||!tvToggle) return;
-
     movieToggle.addEventListener('click', function() {
         if (doubanMovieTvCurrentSwitch !== 'movie') {
             // 更新按钮样式
@@ -274,10 +284,8 @@ function renderDoubanMovieTvSwitch() {
             
             doubanMovieTvCurrentSwitch = 'movie';
             doubanCurrentTag = '热门';
-
             // 重新加载豆瓣内容
             renderDoubanTags(movieTags);
-
             // 换一批按钮事件监听
             setupDoubanRefreshBtn();
             
@@ -300,10 +308,8 @@ function renderDoubanMovieTvSwitch() {
             
             doubanMovieTvCurrentSwitch = 'tv';
             doubanCurrentTag = '热门';
-
             // 重新加载豆瓣内容
             renderDoubanTags(tvTags);
-
             // 换一批按钮事件监听
             setupDoubanRefreshBtn();
             
@@ -314,7 +320,6 @@ function renderDoubanMovieTvSwitch() {
         }
     });
 }
-
 // 渲染豆瓣标签选择器
 function renderDoubanTags(tags) {
     const tagContainer = document.getElementById('douban-tags');
@@ -325,7 +330,6 @@ function renderDoubanTags(tags) {
     
     // 清空标签容器
     tagContainer.innerHTML = '';
-
     // 先添加标签管理按钮
     const manageBtn = document.createElement('button');
     manageBtn.className = 'py-1.5 px-3.5 rounded text-sm font-medium transition-all duration-300 bg-[#1a1a1a] text-gray-300 hover:bg-pink-700 hover:text-white border border-[#333] hover:border-white';
@@ -334,7 +338,6 @@ function renderDoubanTags(tags) {
         showTagManageModal();
     };
     tagContainer.appendChild(manageBtn);
-
     // 添加所有标签
     currentTags.forEach(tag => {
         const btn = document.createElement('button');
@@ -364,7 +367,6 @@ function renderDoubanTags(tags) {
         tagContainer.appendChild(btn);
     });
 }
-
 // 设置换一批按钮事件
 function setupDoubanRefreshBtn() {
     // 修复ID，使用正确的ID douban-refresh 而不是 douban-refresh-btn
@@ -380,7 +382,6 @@ function setupDoubanRefreshBtn() {
         renderRecommend(doubanCurrentTag, doubanPageSize, doubanPageStart);
     };
 }
-
 function fetchDoubanTags() {
     const movieTagsTarget = `https://movie.douban.com/j/search_tags?type=movie`
     fetchDoubanData(movieTagsTarget)
@@ -405,12 +406,10 @@ function fetchDoubanTags() {
             console.error("获取豆瓣热门电视剧标签失败：", error);
         });
 }
-
 // 渲染热门推荐内容
 function renderRecommend(tag, pageLimit, pageStart) {
     const container = document.getElementById("douban-results");
     if (!container) return;
-
     const loadingOverlayHTML = `
         <div class="absolute inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-10">
             <div class="flex items-center justify-center">
@@ -419,7 +418,6 @@ function renderRecommend(tag, pageLimit, pageStart) {
             </div>
         </div>
     `;
-
     container.classList.add("relative");
     container.insertAdjacentHTML('beforeend', loadingOverlayHTML);
     
@@ -440,7 +438,6 @@ function renderRecommend(tag, pageLimit, pageStart) {
             `;
         });
 }
-
 async function fetchDoubanData(url) {
     // 添加超时控制
     const controller = new AbortController();
@@ -455,7 +452,6 @@ async function fetchDoubanData(url) {
             'Accept': 'application/json, text/plain, */*',
         }
     };
-
     try {
         // 添加鉴权参数到代理URL
         const proxiedUrl = await window.ProxyAuth?.addAuthToProxyUrl ? 
@@ -498,7 +494,6 @@ async function fetchDoubanData(url) {
         }
     }
 }
-
 function escapeDoubanInlineJsValue(value) {
     return String(value || '')
         .replace(/\\/g, '\\\\')
@@ -506,18 +501,16 @@ function escapeDoubanInlineJsValue(value) {
         .replace(/\r/g, '\\r')
         .replace(/\n/g, '\\n')
         .replace(/</g, '\\x3C')
-        .replace(/>/g, '\\x3E');
+        .replace( />/g, '\\x3E');
 }
-
 function escapeDoubanHtmlAttribute(value) {
     return String(value || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
+        .replace( />/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 }
-
 // 抽取渲染豆瓣卡片的逻辑到单独函数
 function renderDoubanCards(data, container) {
     // 创建文档片段以提高性能
@@ -540,12 +533,12 @@ function renderDoubanCards(data, container) {
             // 生成卡片内容，确保安全显示（防止XSS）
             const safeTitle = item.title
                 .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
+                .replace( />/g, '&gt;')
                 .replace(/"/g, '&quot;');
             
             const safeRate = (item.rate || "暂无")
                 .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
+                .replace( />/g, '&gt;');
             
             // 处理图片URL
             // 1. 直接使用豆瓣图片URL (添加no-referrer属性)
@@ -587,16 +580,13 @@ function renderDoubanCards(data, container) {
     container.innerHTML = "";
     container.appendChild(fragment);
 }
-
 // 重置到首页
 function resetToHome() {
     resetSearchArea();
     updateDoubanVisibility();
 }
-
 // 加载豆瓣首页内容
 document.addEventListener('DOMContentLoaded', initDouban);
-
 // 显示标签管理模态框
 function showTagManageModal() {
     // 确保模态框在页面上只有一个实例
@@ -709,13 +699,12 @@ function showTagManageModal() {
         }
     });
 }
-
 // 添加标签
 function addTag(tag) {
     // 安全处理标签名，防止XSS
     const safeTag = tag
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
+        .replace( />/g, '&gt;')
         .replace(/"/g, '&quot;');
     
     // 确定当前使用的是电影还是电视剧标签
@@ -747,7 +736,6 @@ function addTag(tag) {
     
     showToast('标签添加成功', 'success');
 }
-
 // 删除标签
 function deleteTag(tag) {
     // 热门标签不能删除
@@ -783,7 +771,6 @@ function deleteTag(tag) {
         showToast('标签删除成功', 'success');
     }
 }
-
 // 重置为默认标签
 function resetTagsToDefault() {
     // 确定当前使用的是电影还是电视剧
